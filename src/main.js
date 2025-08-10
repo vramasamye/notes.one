@@ -92,6 +92,7 @@ class NotesApp {
     // Configure auto-updater settings
     autoUpdater.autoDownload = false; // Don't auto-download, ask user first
     autoUpdater.autoInstallOnAppQuit = true;
+    this.isManualUpdateCheck = false; // Track if user manually triggered update check
     
     // Development vs Production handling
     if (!app.isPackaged) {
@@ -101,11 +102,13 @@ class NotesApp {
     
     // Check for updates on startup (after 3 seconds delay)
     setTimeout(() => {
+      this.isManualUpdateCheck = false;
       autoUpdater.checkForUpdatesAndNotify();
     }, 3000);
     
     // Check for updates every 6 hours
     setInterval(() => {
+      this.isManualUpdateCheck = false;
       autoUpdater.checkForUpdatesAndNotify();
     }, 6 * 60 * 60 * 1000);
     
@@ -139,13 +142,16 @@ class NotesApp {
     
     autoUpdater.on('update-not-available', (info) => {
       logger.info('No updates available', { currentVersion: app.getVersion(), info });
-      dialog.showMessageBox({
-        type: 'info',
-        title: 'No Updates',
-        message: 'You have the latest version!',
-        detail: `Current version: ${app.getVersion()}`,
-        buttons: ['OK']
-      });
+      // Only show dialog for manual update checks, not automatic ones
+      if (this.isManualUpdateCheck) {
+        dialog.showMessageBox({
+          type: 'info',
+          title: 'No Updates',
+          message: 'You have the latest version!',
+          detail: `Current version: ${app.getVersion()}`,
+          buttons: ['OK']
+        });
+      }
     });
     
     autoUpdater.on('error', (err) => {
@@ -843,13 +849,8 @@ class NotesApp {
         label: 'Check for Updates',
         click: () => {
           logger.info('Manual update check triggered');
+          this.isManualUpdateCheck = true;
           autoUpdater.checkForUpdatesAndNotify();
-          dialog.showMessageBox({
-            type: 'info',
-            title: 'Update Check',
-            message: 'Checking for updates...',
-            buttons: ['OK']
-          });
         }
       },
       {
