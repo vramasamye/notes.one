@@ -137,12 +137,26 @@ class NotesApp {
       });
     });
     
-    autoUpdater.on('update-not-available', () => {
-      logger.info('No updates available');
+    autoUpdater.on('update-not-available', (info) => {
+      logger.info('No updates available', { currentVersion: app.getVersion(), info });
+      dialog.showMessageBox({
+        type: 'info',
+        title: 'No Updates',
+        message: 'You have the latest version!',
+        detail: `Current version: ${app.getVersion()}`,
+        buttons: ['OK']
+      });
     });
     
     autoUpdater.on('error', (err) => {
       logger.error('Auto-updater error', err);
+      dialog.showMessageBox({
+        type: 'error',
+        title: 'Update Error',
+        message: 'Error checking for updates',
+        detail: err.message || 'Unknown error occurred',
+        buttons: ['OK']
+      });
       if (this.updateProgressWindow) {
         this.updateProgressWindow.close();
         this.updateProgressWindow = null;
@@ -828,6 +842,7 @@ class NotesApp {
       {
         label: 'Check for Updates',
         click: () => {
+          logger.info('Manual update check triggered');
           autoUpdater.checkForUpdatesAndNotify();
           dialog.showMessageBox({
             type: 'info',
