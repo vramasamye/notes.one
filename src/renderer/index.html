@@ -4,36 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>notes.one</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="app-container">
-        <!-- Header -->
-        <header class="app-header">
+        <!-- macOS Window Controls -->
+        <div class="macos-titlebar">
+            <div class="traffic-lights">
+                <button class="traffic-light close" title="Close"></button>
+                <button class="traffic-light minimize" title="Minimize"></button>
+                <button class="traffic-light maximize" title="Zoom"></button>
+            </div>
+            <div class="titlebar-title">notes.one</div>
+            <div class="titlebar-spacer"></div>
+        </div>
+        
+        <!-- macOS Toolbar -->
+        <header class="app-header macos-toolbar">
             <div class="header-left">
-                <button id="sidebarToggle" class="sidebar-toggle" title="Toggle sidebar">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <button id="sidebarToggle" class="macos-button sidebar-toggle" title="Toggle sidebar">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <line x1="3" y1="12" x2="21" y2="12"></line>
                         <line x1="3" y1="18" x2="21" y2="18"></line>
                     </svg>
                 </button>
-                <img src="../assets/logo.svg" alt="notes.one" class="app-logo">
             </div>
             <div class="header-center">
-                <div class="search-container">
-                    <div class="search-icon">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="m21 21-4.3-4.3"></path>
-                        </svg>
-                    </div>
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search notes...">
-                    <button id="clearSearch" class="clear-search" style="display: none;">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="macos-search-container">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input type="text" id="searchInput" class="macos-search-input" placeholder="Search notes..." autocomplete="off">
+                    <button id="clearSearch" class="macos-clear-search" style="display: none;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <path d="M18 6 6 18"></path>
                             <path d="m6 6 12 12"></path>
                         </svg>
@@ -41,16 +46,39 @@
                 </div>
             </div>
             <div class="header-right">
-                <button id="globalHideBtn" class="icon-btn" title="Hide all sensitive notes">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <button id="createNoteBtn" class="btn-primary create-note-btn" title="Create new note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>New Note</span>
+                </button>
+                <button id="globalHideBtn" class="macos-button" title="Hide all sensitive notes">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                         <circle cx="12" cy="12" r="3"></circle>
                         <line x1="1" y1="1" x2="23" y2="23"></line>
                     </svg>
                 </button>
-                <div id="shortcutCurrent" class="shortcut-pill" title="Current capture shortcut"></div>
-                <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Open settings">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <button id="darkModeToggle" class="macos-button" title="Toggle dark mode">
+                    <svg class="theme-icon-light" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="theme-icon-dark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div id="shortcutCurrent" class="macos-pill" title="Current capture shortcut"></div>
+                <button id="settingsBtn" class="macos-button" title="Settings" aria-label="Open settings">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="3"></circle>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82h0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
                     </svg>
@@ -60,31 +88,67 @@
 
         <!-- Main Content -->
         <div class="main-container">
-            <!-- Sidebar -->
-            <aside class="sidebar collapsed">
+            <!-- macOS Sidebar -->
+            <aside class="macos-sidebar collapsed">
                 <div class="sidebar-section">
-                    <h2 class="sidebar-title">Saved Notes</h2>
-                    <div class="filter-list">
-                        <div class="filter-item active" data-filter="all">
-                            <span class="filter-label">All Notes</span>
-                            <span class="filter-count" id="allNotesCount">0</span>
+                    <h2 class="macos-sidebar-title">QUICK ACCESS</h2>
+                    <div class="macos-filter-list">
+                        <div class="macos-filter-item active" data-filter="all">
+                            <div class="filter-content">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                                </svg>
+                                <span class="filter-label">All Notes</span>
+                            </div>
+                            <span class="macos-badge" id="allNotesCount">0</span>
                         </div>
-                        <div class="filter-item" data-filter="last7days">
-                            <span class="filter-label">Last 7 Days</span>
-                            <span class="filter-count" id="last7DaysCount">0</span>
+                        <div class="macos-filter-item" data-filter="today">
+                            <div class="filter-content">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 6v6l4 2"></path>
+                                </svg>
+                                <span class="filter-label">Today</span>
+                            </div>
+                            <span class="macos-badge" id="todayCount">0</span>
                         </div>
-                        <div class="filter-item" data-filter="last30days">
-                            <span class="filter-label">Last 30 Days</span>
-                            <span class="filter-count" id="last30DaysCount">0</span>
+                        <div class="macos-filter-item" data-filter="last7days">
+                            <div class="filter-content">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span class="filter-label">This Week</span>
+                            </div>
+                            <span class="macos-badge" id="last7DaysCount">0</span>
                         </div>
+                        <div class="macos-filter-item" data-filter="last30days">
+                            <div class="filter-content">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12,6 12,12 16,14"></polyline>
+                                </svg>
+                                <span class="filter-label">This Month</span>
+                            </div>
+                            <span class="macos-badge" id="last30DaysCount">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h2 class="macos-sidebar-title">TAGS</h2>
+                    <div class="macos-filter-list" id="tagList">
+                        <!-- Tags will be dynamically inserted here -->
                     </div>
                 </div>
             </aside>
 
             <!-- Content Area -->
             <main class="content-area">
-                
-                
                 <div id="notesList" class="notes-list">
                     <!-- Notes will be dynamically inserted here -->
                 </div>
@@ -161,17 +225,6 @@
           </section>
 
           <section class="settings-block">
-            <h4>Appearance</h4>
-            <div class="settings-row">
-              <label for="inTheme" class="settings-label">Dark Mode</label>
-              <label class="switch">
-                <input type="checkbox" id="inTheme" />
-                <span class="slider"></span>
-              </label>
-            </div>
-          </section>
-
-          <section class="settings-block">
             <h4>Features</h4>
             <div class="settings-row">
               <label for="inVersionHistory" class="settings-label">Enable Version History</label>
@@ -190,6 +243,31 @@
             </div>
             <button id="inOpenAccess" class="btn-secondary">Open System Settings</button>
           </section>
+
+          <section class="settings-block">
+            <h4>Tag Management</h4>
+            <p class="settings-desc">Create and manage custom tags with color coding.</p>
+            <div class="tag-management-container">
+              <div class="tag-list-container" id="tagManagementList">
+                <!-- Tags will be dynamically inserted here -->
+              </div>
+              <div class="add-tag-form">
+                <input type="text" id="newTagName" class="tag-input" placeholder="New tag name" maxlength="20">
+                <input type="color" id="newTagColor" class="color-picker" value="#6366F1">
+                <button id="addTagBtn" class="btn-primary">Add Tag</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-block">
+            <h4>Database Optimization</h4>
+            <p class="settings-desc">Optimize your database for better storage efficiency and performance.</p>
+            <div id="migrationSection">
+              <div class="migration-checking">
+                Checking optimization status...
+              </div>
+            </div>
+          </section>
         </div>
 
         <div class="settings-panel-footer">
@@ -207,6 +285,57 @@
       <span>@e_viki_</span>
     </a>
 
-    <script src="renderer.js"></script>
+    <!-- Note Template for efficient DOM creation -->
+    <template id="noteTemplate">
+      <div class="note-item">
+        <div class="note-header">
+          <div class="note-title" data-note-part="title"></div>
+        </div>
+        <div class="note-content" data-note-part="content"></div>
+        <button class="expand-btn" data-expanded="false" data-note-part="expand-btn" style="display: none;">Show more</button>
+        <div class="note-footer">
+          <div class="note-meta">
+            <a class="note-url" data-note-part="url" target="_blank" rel="noopener noreferrer" style="display: none;"></a>
+            <div class="note-source" data-note-part="source"></div>
+            <div class="note-time" data-note-part="time"></div>
+          </div>
+          <div class="note-tags" data-note-part="tags"></div>
+        </div>
+        <div class="note-actions">
+          <button class="note-action-btn toggle-sensitive" data-note-part="toggle-sensitive" title="Hide note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+          <button class="note-action-btn edit" data-note-part="edit" title="Edit note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </button>
+          <button class="note-action-btn history" data-note-part="history" title="View version history" style="display: none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M12 7v5l4 2"></path>
+            </svg>
+          </button>
+          <button class="note-action-btn copy" data-note-part="copy" title="Copy note content">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <button class="note-action-btn delete" data-note-part="delete" title="Delete note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </template>
+
+    <script src="../../dist/renderer.bundle.js"></script>
 </body>
 </html>

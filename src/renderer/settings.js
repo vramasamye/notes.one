@@ -1,4 +1,5 @@
-const { ipcRenderer, shell } = require('electron');
+// Use secure electronAPI provided by preload script instead of direct require
+const { settings: settingsAPI } = window.electronAPI;
 
 class SettingsRenderer {
   constructor() {
@@ -43,15 +44,11 @@ class SettingsRenderer {
         this.saveSettings();
       }
     });
-
-    // IPC listeners
-    ipcRenderer.on('settings-test-result', this.handleTestResult.bind(this));
-    ipcRenderer.on('accessibility-status', this.handleAccessibilityStatus.bind(this));
   }
 
   async loadSettings() {
     try {
-      this.currentSettings = await ipcRenderer.invoke('get-settings');
+      this.currentSettings = await settingsAPI.get();
       this.originalSettings = { ...this.currentSettings };
       
       // Set current shortcut in dropdown
@@ -104,7 +101,7 @@ class SettingsRenderer {
     this.showStatus('Testing shortcut...', 'info');
     
     try {
-      const result = await ipcRenderer.invoke('test-shortcut', shortcut);
+      const result = await settingsAPI.testShortcut( shortcut);
       this.handleTestResult(result);
     } catch (error) {
       console.error('Error testing shortcut:', error);
@@ -163,7 +160,7 @@ class SettingsRenderer {
 
   async checkAccessibilityStatus() {
     try {
-      const isGranted = await ipcRenderer.invoke('check-accessibility');
+      const isGranted = await settingsAPI.checkAccessibility();
       this.handleAccessibilityStatus(isGranted);
     } catch (error) {
       console.error('Error checking accessibility:', error);
@@ -186,7 +183,7 @@ class SettingsRenderer {
 
   async openAccessibilitySettings() {
     try {
-      await ipcRenderer.invoke('open-accessibility-settings');
+      await settingsAPI.openAccessibilitySettings();
     } catch (error) {
       console.error('Error opening accessibility settings:', error);
     }
@@ -199,7 +196,7 @@ class SettingsRenderer {
     this.saveBtn.textContent = 'Saving...';
 
     try {
-      const result = await ipcRenderer.invoke('save-settings', this.currentSettings);
+      const result = await settingsAPI.save( this.currentSettings);
       
       if (result.success) {
         this.originalSettings = { ...this.currentSettings };
@@ -208,7 +205,7 @@ class SettingsRenderer {
         this.showStatus('✓ Settings saved successfully!', 'success');
         
         // Notify main window to update shortcut hint
-        ipcRenderer.send('settings-changed', this.currentSettings);
+        window.electronAPI.send.settingsChanged( this.currentSettings);
         
         // Auto-close after success
         setTimeout(() => {
@@ -239,7 +236,7 @@ class SettingsRenderer {
   }
 
   closeSettings() {
-    ipcRenderer.send('close-settings');
+    window.electronAPI.send.closeSettings();
   }
 }
 

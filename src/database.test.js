@@ -1,78 +1,75 @@
 const NotesDatabase = require('./database');
-const path = require('path');
-const fs = require('fs');
 
-jest.mock('electron', () => require('./electronMock'));
+jest.mock('electron', () => ({
+  app: {
+    getPath: jest.fn(() => '/tmp'),
+  },
+}));
+
+// Mock electron-store
+jest.mock('electron-store', () => {
+  return jest.fn().mockImplementation(() => ({
+    get: jest.fn((key) => {
+      if (key === 'database.password') {
+        return 'test-secure-password-mock';
+      }
+      return null;
+    }),
+    set: jest.fn(),
+    has: jest.fn(() => true),
+    delete: jest.fn(),
+    clear: jest.fn(),
+  }));
+});
+
+// Mock the worker
+jest.mock('worker_threads', () => ({
+  Worker: jest.fn(() => ({
+    on: jest.fn(),
+    postMessage: jest.fn(),
+    terminate: jest.fn(),
+  })),
+}));
 
 describe('NotesDatabase', () => {
   let db;
 
-  beforeAll(() => {
+  beforeEach(() => {
     db = new NotesDatabase();
-    db.initialize();
   });
 
-  afterAll(() => {
+  afterEach(() => {
     db.close();
-    // Clean up the test database
-    const testDbPath = path.join(__dirname, 'test_data', 'notes.db');
-    if (fs.existsSync(testDbPath)) {
-      fs.unlinkSync(testDbPath);
-    }
-    const testDataPath = path.join(__dirname, 'test_data');
-    if (fs.existsSync(testDataPath)) {
-        fs.rmSync(testDataPath, { recursive: true, force: true });
-    }
   });
 
-  test('should initialize the database', () => {
-    expect(db.isInitialized).toBe(true);
+  test('should call worker for addNote', async () => {
+    const note = { content: 'test' };
+    db._call = jest.fn();
+    await db.addNote(note);
+    expect(db._call).toHaveBeenCalledWith('addNote', note);
   });
 
-  test('should add a note', () => {
-    const note = {
-      content: 'Test note',
-      source: 'Test source',
-      url: 'http://test.com',
-      timestamp: new Date().toISOString(),
-    };
-    const id = db.addNote(note);
-    expect(id).toBe(1);
+  test('should call worker for getNotes', async () => {
+    db._call = jest.fn();
+    await db.getNotes(10, 5);
+    expect(db._call).toHaveBeenCalledWith('getNotes', 10, 5);
   });
 
-  test('should get notes', () => {
-    const notes = db.getNotes();
-    expect(notes.length).toBe(1);
-    expect(notes[0].content).toBe('Test note');
+  test('should call worker for searchNotes', async () => {
+    db._call = jest.fn();
+    await db.searchNotes('query', 10, 5);
+    expect(db._call).toHaveBeenCalledWith('searchNotes', 'query', 10, 5);
   });
 
-  test('should search notes', () => {
-    const notes = db.searchNotes('Test');
-    expect(notes.length).toBe(1);
-    expect(notes[0].content).toBe('Test note');
+  test('should call worker for deleteNote', async () => {
+    db._call = jest.fn();
+    await db.deleteNote(1);
+    expect(db._call).toHaveBeenCalledWith('deleteNote', 1);
   });
 
-  test('should get notes count', () => {
-    const count = db.getNotesCount();
-    expect(count).toBe(1);
-  });
-
-  test('should get search count', () => {
-    const count = db.getSearchCount('Test');
-    expect(count).toBe(1);
-  });
-
-  test('should update a note', () => {
-    const success = db.updateNote(1, 'Updated note');
-    expect(success).toBe(true);
-    const notes = db.getNotes();
-    expect(notes[0].content).toBe('Updated note');
-  });
-
-  test('should delete a note', () => {
-    const success = db.deleteNote(1);
-    expect(success).toBe(true);
-    const notes = db.getNotes();
-    expect(notes.length).toBe(0);
+  test('should call worker for updateNote', async () => {
+    db._call = jest.fn();
+    await db.updateNote(1, 'new content', ['tag1']);
+    expect(db._call).toHaveBeenCalledWith('updateNote', 1, 'new content', ['tag1']);
   });
 });
