@@ -2,6 +2,7 @@
 const { database, window: windowAPI, settings: settingsAPI, getAssetsPath, on, send } = window.electronAPI;
 const VirtualScroller = require('./virtual-scroller');
 const FocusTrap = require('./focus-trap');
+const DetailPane = require('./detail-pane');
 
 class NotesRenderer {
   constructor() {
@@ -15,6 +16,7 @@ class NotesRenderer {
     this.allTags = [];
     this.virtualScroller = null;
     this.activeFocusTrap = null;
+    this.detailPane = null; // Will be initialized after DOM is ready
 
     this.initialize();
   }
@@ -25,6 +27,9 @@ class NotesRenderer {
 
     await this.initializeElements();
     this.attachEventListeners();
+
+    // Initialize detail pane
+    this.detailPane = new DetailPane(this);
 
     // Load and apply saved theme
     try {
@@ -906,6 +911,18 @@ class NotesRenderer {
         this.toggleNoteExpansion(noteElement, note, expandBtn);
       });
     }
+
+    // Add click handler to open note in detail pane
+    noteElement.addEventListener('click', (e) => {
+      // Ignore if clicking on action buttons or expand button
+      if (e.target.closest('.note-action-btn') || e.target.closest('.expand-btn')) {
+        return;
+      }
+
+      if (this.detailPane) {
+        this.detailPane.show(note);
+      }
+    });
 
     return noteElement;
   }
